@@ -5,6 +5,7 @@
 #include <memory>
 #include "util.h"
 
+// 4 bytes address, 32 byte payload, 2 bytes CRC
 #define LENGTH 32 + 2 + 4
 
 enum PacketType {
@@ -120,6 +121,8 @@ class Packet {
       return result;
     }
 };
+
+void create_setting_packet(uint8_t* data, uint32_t addr, int low, int high);
 
 boolean is_valid(uint8_t *data);
 
